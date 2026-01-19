@@ -393,6 +393,11 @@ def run_agent(project_name: str, project_dir: Path) -> None:
     # Build the command - pass absolute path
     cmd = [sys.executable, "autonomous_agent_demo.py", "--project-dir", str(project_dir.resolve())]
 
+    # Check for AGENT_MODEL env var (used by start_gemini.sh)
+    agent_model = os.environ.get("AGENT_MODEL")
+    if agent_model:
+        cmd.extend(["--model", agent_model])
+
     # Run the agent with stderr capture to detect auth errors
     # stdout goes directly to terminal for real-time output
     try:
